@@ -3,7 +3,7 @@ const SITE_DATA = {
     title: "Kun Xu | Academic Homepage",
     url: "https://xukun12138.github.io/",
     repository: "https://github.com/xukun12138/xukun12138.github.io",
-    lastUpdated: "2026-11-24"
+    lastUpdated: "2026-12-10"
   },
   analytics: {
     workerUrl: "https://xukun-homepage-analytics.xukun930.workers.dev",
@@ -13,9 +13,9 @@ const SITE_DATA = {
     name: "Kun Xu",
     chineseName: "许锟",
     role: "Ph.D. in Cyberspace Security",
-    affiliation: "Nanjing University of Aeronautics and Astronautics",
-    department: "Cyberspace Security",
-    location: "Nanjing, China",
+    affiliation: "Nanchang Hangkong University",
+    department: "Department of Artificial Intelligence",
+    location: "Nanchang, China",
     advisor: {
       name: "Prof. Yushu Zhang",
       url: "https://yushuzhang.cn/"
@@ -52,18 +52,24 @@ const SITE_DATA = {
   },
   translations: {
     en: {
-      "hero.eyebrow": "Ph.D. · Trustworthy AIGC",
-      "hero.subtitle": "I study generative model security, uncertainty, and trustworthy AI, with a focus on concept-level risks in text-to-image generation and deepfake detection.",
-      "hero.availability": "I have received my Ph.D. in Cyberspace Security and am currently seeking postdoctoral or faculty positions.",
-      "hero.fact1": "Ph.D. in Cyberspace Security",
-      "hero.fact2": "Based at NUAA in Nanjing, China",
-      "hero.fact3": "Generative concept security",
+      "hero.eyebrow": "Multimodal Vision · Trustworthy AI",
+      "hero.subtitle": "I study multimodal visual perception, generative model security, uncertainty, and trustworthy AI. My work focuses on vision-language understanding, concept-level risks in text-to-image generation, and deepfake detection.",
+      "hero.fact1.label": "Nanchang",
+      "hero.fact1": "Nanchang Hangkong University",
+      "hero.fact2": "Ph.D. in Cyberspace Security",
+      "hero.fact3.label": "Focus",
+      "hero.fact3": "Multimodal visual perception and security",
+      "hero.affiliation": "Nanchang Hangkong University",
       "about.title": "A research profile built around safer generative AI",
+      "about.p1.currentPrefix": "I work in the Department of Artificial Intelligence at Nanchang Hangkong University (NCHU), where I conduct research with the team led by ",
+      "about.p1.teamLead": "Prof. Congxuan Zhang",
+      "about.p1.currentSuffix": ". ",
       "about.p1.prefix": "I hold a Ph.D. in Cyberspace Security from Nanjing University of Aeronautics and Astronautics (NUAA), where I was advised by ",
       "about.p1.advisor": "Prof. Yushu Zhang",
-      "about.p1.suffix": ". I am currently continuing my research at NUAA in Nanjing, China.",
+      "about.p1.suffix": ".",
       "about.p2": "From September 2025 to August 2026, I conducted visiting doctoral research in Milan, Italy, supported by the China Scholarship Council (CSC) Excellence Talent Programme and supervised by Prof. Elena Ferrari (IEEE/ACM Fellow) & Prof. Barbara Carminati. During the visit, I also engaged in academic exchange and research collaboration with Prof. Pierangela Samarati (IEEE/ACM Fellow) and Prof. Vincenzo Piuri (IEEE Fellow) at the University of Milan, further broadening my international research experience in trustworthy AI, security, and privacy.",
-      "about.p3": "My research focuses on the safety, evaluation, and reliability of generative AI, including concept-level risk assessment, malicious and toxic content detection, uncertainty and calibration in diffusion models, privacy-aware synthesis, and deepfake forensics. My work has appeared in or been accepted by venues including IEEE TDSC and ACM Multimedia, and I am currently seeking postdoctoral or faculty opportunities.",
+      "about.p3": "My research connects multimodal visual perception with the safety, evaluation, and reliability of generative AI. I study how visual and textual cues can support image generation, detection, and intelligent recognition, drawing on my work on concept-level risk assessment, harmful content detection, uncertainty and calibration in diffusion models, privacy-aware synthesis, and deepfake forensics. My work has appeared in or been accepted by venues including IEEE TDSC and ACM Multimedia.",
+      "about.link.team": "Research Team",
       "about.link.advisor": "Advisor",
       "about.link.visitingSupervisorElena": "Prof. Elena Ferrari",
       "about.link.visitingSupervisorBarbara": "Prof. Barbara Carminati",
@@ -85,6 +91,7 @@ const SITE_DATA = {
       "cv.subtitle": "A concise overview of my education, honors, academic service, and professional activities.",
       "cv.print": "Print / Save as PDF",
       "cv.viewPdf": "View Full CV",
+      "cv.education": "Education",
       "email.trigger": "Email Me",
       "email.menuTitle": "Choose an email address",
       "email.primary": "Primary email",
@@ -94,10 +101,8 @@ const SITE_DATA = {
       "email.copied": "Email address copied",
       "email.copyFailed": "Copy failed",
       "contact.title": "Open to research conversations and collaboration",
-      "contact.subtitle": "I welcome conversations about trustworthy AIGC, generative model security, concept-level safety, uncertainty and calibration, and multimedia forensics.",
-      "contact.availability": "I hold a Ph.D. in Cyberspace Security and welcome conversations about postdoctoral and faculty opportunities.",
+      "contact.subtitle": "I welcome conversations about multimodal visual perception, image generation and detection, trustworthy AI, and multimedia forensics.",
       "contact.topicsLabel": "Current interests",
-      "contact.topic1": "Postdoctoral and faculty opportunities",
       "contact.topic2": "Research collaboration and joint projects",
       "contact.topic3": "Talks, visits, and academic exchange",
       "contact.emailTitle": "Email",
@@ -130,18 +135,24 @@ const SITE_DATA = {
       "visitor.adminLink": "Open dashboard"
     },
     zh: {
-      "hero.eyebrow": "网络空间安全博士 · 可信 AIGC",
-      "hero.subtitle": "我的研究关注生成模型安全、不确定性与可信人工智能，重点围绕文生图生成中的概念级风险、内容安全和深度伪造检测。",
-      "hero.availability": "我已获得网络空间安全专业博士学位，目前正在寻求博士后或高校教职机会。",
-      "hero.fact1": "网络空间安全博士",
-      "hero.fact2": "目前在南京（NUAA）开展研究",
-      "hero.fact3": "生成式概念安全",
+      "hero.eyebrow": "多模态视觉 · 可信人工智能",
+      "hero.subtitle": "我的研究关注多模态视觉感知、生成模型安全、不确定性与可信人工智能，重点研究视觉与语言的联合理解、文生图中的概念级风险，以及深度伪造检测。",
+      "hero.fact1.label": "南昌",
+      "hero.fact1": "南昌航空大学",
+      "hero.fact2": "网络空间安全博士",
+      "hero.fact3.label": "研究方向",
+      "hero.fact3": "多模态视觉感知与安全",
+      "hero.affiliation": "南昌航空大学",
       "about.title": "围绕更安全的生成式人工智能展开研究",
+      "about.p1.currentPrefix": "我目前在南昌航空大学（NCHU）人工智能系工作，加入",
+      "about.p1.teamLead": "张聪炫教授",
+      "about.p1.currentSuffix": "团队开展研究。",
       "about.p1.prefix": "我已获南京航空航天大学网络空间安全专业博士学位，师从",
       "about.p1.advisor": "张玉书教授",
-      "about.p1.suffix": "。目前在中国南京（NUAA）继续开展研究工作。",
+      "about.p1.suffix": "。",
       "about.p2": "2025 年 9 月至 2026 年 8 月，我受国家留学基金委（CSC）卓越人才计划项目资助，在意大利米兰开展访问博士研究，由 Elena Ferrari 教授（IEEE/ACM Fellow）和 Barbara Carminati 教授指导。访学期间，我还与米兰大学 Pierangela Samarati 教授（IEEE/ACM Fellow）和 Vincenzo Piuri 教授（IEEE Fellow）开展学术交流与合作，进一步拓展了在可信人工智能、安全与隐私方向的国际研究经历。",
-      "about.p3": "我的研究聚焦生成式人工智能的安全性、评估与可靠性，涵盖概念级风险评估、恶意与有害内容检测、扩散模型中的不确定性与校准、隐私感知生成以及深度伪造取证。相关成果已发表于或被 IEEE TDSC、ACM Multimedia 等期刊和会议接收，目前正在寻求博士后或高校教职机会。",
+      "about.p3": "我的研究将多模态视觉感知与生成式人工智能的安全、评估和可靠性相结合，关注如何利用图像和文本中的信息开展图像生成、检测与智能识别，并延续在概念级风险评估、有害内容检测、扩散模型的不确定性与校准、隐私感知生成和深度伪造取证方面的研究。相关成果已发表于或被 IEEE TDSC、ACM Multimedia 等期刊和会议接收。",
+      "about.link.team": "团队",
       "about.link.advisor": "导师",
       "about.link.visitingSupervisorElena": "Elena Ferrari 教授",
       "about.link.visitingSupervisorBarbara": "Barbara Carminati 教授",
@@ -163,6 +174,7 @@ const SITE_DATA = {
       "cv.subtitle": "教育背景、荣誉、学术服务和专业活动的简要概览。",
       "cv.print": "打印 / 另存为 PDF",
       "cv.viewPdf": "查看完整简历",
+      "cv.education": "教育经历",
       "email.trigger": "邮件联系",
       "email.menuTitle": "选择邮箱",
       "email.primary": "主要邮箱",
@@ -172,10 +184,8 @@ const SITE_DATA = {
       "email.copied": "邮箱地址已复制",
       "email.copyFailed": "复制失败",
       "contact.title": "欢迎围绕研究问题和合作机会交流",
-      "contact.subtitle": "欢迎围绕可信 AIGC、生成模型安全、概念级安全、不确定性与校准以及多媒体取证开展交流。",
-      "contact.availability": "我已获得网络空间安全专业博士学位，欢迎就博士后或高校教职机会与我联系。",
+      "contact.subtitle": "欢迎围绕多模态视觉感知、图像生成与检测、可信人工智能以及多媒体取证开展交流。",
       "contact.topicsLabel": "交流方向",
-      "contact.topic1": "博士后与高校教职机会",
       "contact.topic2": "科研合作与联合项目",
       "contact.topic3": "学术报告、访问与交流",
       "contact.emailTitle": "电子邮箱",
@@ -209,6 +219,21 @@ const SITE_DATA = {
     }
   },
   researchThemes: [
+    {
+      title: { en: "Multimodal Visual Perception", zh: "多模态视觉感知" },
+      summary: {
+        en: "I build on the team's work in image detection and intelligent recognition and my doctoral research in generative model security. I study how images and text can be used together to improve detection and recognition, and how to evaluate the reliability of those results when images are generated or manipulated.",
+        zh: "结合团队在图像检测与智能识别方面的研究，以及我在博士阶段开展的生成模型安全研究，探索如何融合图像与文本信息来提升检测与识别能力，并评估模型面对生成图像或篡改图像时的可靠性。"
+      },
+      keywords: [
+        { en: "Multimodal Learning", zh: "多模态学习" },
+        { en: "Image Generation and Detection", zh: "图像生成与检测" },
+        { en: "Intelligent Recognition", zh: "智能识别" },
+        { en: "AI Safety", zh: "人工智能安全" }
+      ],
+      featured: true,
+      tone: "teal"
+    },
     {
       title: { en: "Generative Model Security", zh: "生成模型安全" },
       summary: {
@@ -247,6 +272,16 @@ const SITE_DATA = {
     }
   ],
   news: [
+    {
+      date: { en: "Dec 2026", zh: "2026 年 12 月" },
+      type: { en: "Appointment", zh: "入职" },
+      title: {
+        en: "I joined the Department of Artificial Intelligence at Nanchang Hangkong University (NCHU).",
+        zh: "我已入职南昌航空大学（NCHU）人工智能系。"
+      },
+      pinned: true,
+      highlight: true
+    },
     {
       date: { en: "Nov 2026", zh: "2026 年 11 月" },
       type: { en: "Submission", zh: "投稿" },
@@ -591,20 +626,18 @@ const SITE_DATA = {
       institution: { en: "Nanjing University of Aeronautics and Astronautics", zh: "南京航空航天大学" },
       location: { en: "Nanjing, China", zh: "中国南京" }
     },
-    /*
     {
-      period: "Sep. 2020 - Jun. 2023",
-      title: "M.E., Computer Science and Technology",
-      institution: "Anhui University of Science and Technology",
-      location: "Anhui, China"
+      period: { en: "Sep. 2020 - Jun. 2023", zh: "2020 年 9 月 - 2023 年 6 月" },
+      title: { en: "M.E., Computer Science and Technology", zh: "计算机科学与技术硕士" },
+      institution: { en: "Anhui University of Science and Technology", zh: "安徽理工大学" },
+      location: { en: "Anhui, China", zh: "中国安徽" }
     },
     {
-      period: "Sep. 2016 - Jun. 2020",
-      title: "B.E., Computer Science and Technology",
-      institution: "Anhui University of Science and Technology",
-      location: "Anhui, China"
+      period: { en: "Sep. 2016 - Jun. 2020", zh: "2016 年 9 月 - 2020 年 6 月" },
+      title: { en: "B.E., Computer Science and Technology", zh: "计算机科学与技术学士" },
+      institution: { en: "Anhui University of Science and Technology", zh: "安徽理工大学" },
+      location: { en: "Anhui, China", zh: "中国安徽" }
     }
-    */
   ],
   honors: [
     {

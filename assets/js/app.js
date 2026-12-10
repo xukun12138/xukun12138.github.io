@@ -110,12 +110,12 @@
 
   function renderResearchThemes() {
     $("[data-research-themes]").innerHTML = data.researchThemes.map((theme) => `
-      <article class="theme-card ${escapeHtml(theme.tone)}">
+      <article class="theme-card ${escapeHtml(theme.tone)}${theme.featured ? " theme-card-featured" : ""}">
         <div class="theme-marker" aria-hidden="true"></div>
         <h3>${escapeHtml(textFor(theme.title))}</h3>
         <p>${escapeHtml(textFor(theme.summary))}</p>
         <div class="tag-row">
-          ${theme.keywords.map((keyword) => `<span>${escapeHtml(keyword)}</span>`).join("")}
+          ${theme.keywords.map((keyword) => `<span>${escapeHtml(textFor(keyword))}</span>`).join("")}
         </div>
       </article>
     `).join("");

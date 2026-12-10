@@ -8,13 +8,52 @@ const data = require(path.join(root, "assets/js/data.js"));
 const html = fs.readFileSync(path.join(root, "index.html"), "utf8");
 const app = fs.readFileSync(path.join(root, "assets/js/app.js"), "utf8");
 
-test("profile and education consistently show the awarded Ph.D.", () => {
+test("the profile shows the current NCHU affiliation without removing the NUAA doctorate", () => {
   assert.equal(data.profile.role, "Ph.D. in Cyberspace Security");
-  assert.match(data.translations.en["hero.availability"], /have received my Ph\.D\./);
-  assert.match(data.translations.zh["hero.availability"], /已获得.*博士学位/);
-  assert.doesNotMatch(JSON.stringify(data), /expect(?:ed)? to receive|degree expected|预计于 2026 年 10 月获得博士学位/);
+  assert.equal(data.profile.affiliation, "Nanchang Hangkong University");
+  assert.equal(data.profile.department, "Department of Artificial Intelligence");
+  assert.equal(data.profile.location, "Nanchang, China");
+  assert.match(html, /hero\.fact1\.label">Nanchang[\s\S]*?<strong>NUAA<\/strong>[\s\S]*?hero\.fact3\.label">Focus/);
+  assert.equal(data.translations.en["hero.fact2"], "Ph.D. in Cyberspace Security");
+  assert.equal(data.translations.zh["hero.fact3"], "多模态视觉感知与安全");
   assert.equal(data.education[0].title.en, "Ph.D., Cyberspace Security");
   assert.equal(data.education[0].title.zh, "网络空间安全博士");
+});
+
+test("employment, the team link, and multimodal research are reflected in both languages", () => {
+  const { en, zh } = data.translations;
+  const teamUrl = "https://cgxy.nchu.edu.cn/rcpy/dsjs/bssds/content_182956";
+  for (const key of ["about.p1.teamLead", "about.link.team"]) {
+    const link = html.match(new RegExp(`<a\\b[^>]*data-i18n="${key.replaceAll(".", "\\.")}"[^>]*>`));
+    assert.ok(link?.[0].includes(`href="${teamUrl}" target="_blank"`));
+  }
+  assert.ok(html.indexOf('data-i18n="about.link.team"') < html.indexOf('data-i18n="about.link.advisor"'));
+  assert.match(en["about.p1.currentPrefix"], /Department of Artificial Intelligence at Nanchang Hangkong University/);
+  assert.match(zh["about.p1.currentPrefix"], /南昌航空大学.*人工智能系/);
+  assert.equal(zh["about.p1.teamLead"], "张聪炫教授");
+  for (const key of ["hero.subtitle", "about.p3", "contact.subtitle"]) {
+    assert.match(en[key], /multimodal visual perception/i);
+    assert.match(zh[key], /多模态视觉感知/);
+  }
+  assert.doesNotMatch(html + JSON.stringify(data), /postdoc|faculty (?:positions|opportunities)|博士后|教职|Based at NUAA|目前在中国南京|availability-banner/i);
+  const theme = data.researchThemes[0];
+  assert.equal(theme.title.en, "Multimodal Visual Perception");
+  assert.equal(theme.title.zh, "多模态视觉感知");
+  assert.ok(theme.keywords.every(({ en, zh }) => en && zh));
+  assert.match(app, /escapeHtml\(textFor\(keyword\)\)/);
+});
+
+test("the restored master's and bachelor's education entries are bilingual", () => {
+  assert.equal(data.education.length, 3);
+  assert.deepEqual(data.education.slice(1).map(({ title }) => title.zh), [
+    "计算机科学与技术硕士",
+    "计算机科学与技术学士"
+  ]);
+  for (const record of data.education.slice(1)) {
+    assert.equal(record.institution.en, "Anhui University of Science and Technology");
+    assert.equal(record.institution.zh, "安徽理工大学");
+    for (const field of ["title", "period", "location"]) assert.ok(record[field].en && record[field].zh);
+  }
 });
 
 test("the removed academic statistics band is absent", () => {
@@ -27,9 +66,12 @@ test("news defaults to five items and exposes a bilingual folding control", () =
   assert.match(app, /data-news-toggle/);
   assert.equal(data.translations.en["news.showMore"], "Show all updates");
   assert.equal(data.translations.zh["news.showMore"], "展开全部消息");
-  assert.match(data.news[0].title.en, /survey manuscript on toxic generated content detection/);
-  assert.match(data.news[0].title.zh, /毒性生成内容检测的综述论文/);
-  assert.deepEqual(data.news[0].links[0], {
+  assert.equal(data.news[0].pinned, true);
+  assert.match(data.news[0].title.en, /joined the Department of Artificial Intelligence at Nanchang Hangkong University/);
+  assert.match(data.news[0].title.zh, /入职南昌航空大学.*人工智能系/);
+  const survey = data.news.find(({ title }) => title.en.includes("survey manuscript on toxic generated content detection"));
+  assert.match(survey.title.zh, /毒性生成内容检测的综述论文/);
+  assert.deepEqual(survey.links[0], {
     label: { en: "Website", zh: "项目网站" },
     url: "https://xukun12138.github.io/toxicity-evidence/"
   });
@@ -65,7 +107,7 @@ test("the Contact title has no terminal punctuation in either language", () => {
   assert.equal(data.translations.en["contact.title"], "Open to research conversations and collaboration");
   assert.equal(data.translations.zh["contact.title"], "欢迎围绕研究问题和合作机会交流");
   assert.match(html, />Open to research conversations and collaboration<\/h2>/);
-  assert.equal(data.site.lastUpdated, "2026-11-24");
+  assert.match(html, new RegExp(`data-last-updated datetime="${data.site.lastUpdated}"`));
 });
 
 test("publications and research highlights default to two items with bilingual controls", () => {
