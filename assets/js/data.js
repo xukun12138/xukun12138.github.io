@@ -100,11 +100,9 @@ const SITE_DATA = {
       "email.close": "Close email menu",
       "email.copied": "Email address copied",
       "email.copyFailed": "Copy failed",
-      "contact.title": "Open to research conversations and collaboration",
-      "contact.subtitle": "I welcome conversations about multimodal visual perception, image generation and detection, trustworthy AI, and multimedia forensics.",
-      "contact.topicsLabel": "Current interests",
-      "contact.topic2": "Research collaboration and joint projects",
-      "contact.topic3": "Talks, visits, and academic exchange",
+      "contact.kicker": "Contact",
+      "contact.title": "Research collaboration",
+      "contact.subtitle": "I welcome research collaborations and academic exchanges on multimodal visual perception, image generation and detection, and trustworthy AI.",
       "contact.emailTitle": "Email",
       "contact.profilesTitle": "Academic profiles",
       "footer.built": "Built as a static GitHub Pages site.",
@@ -183,11 +181,9 @@ const SITE_DATA = {
       "email.close": "关闭邮箱菜单",
       "email.copied": "邮箱地址已复制",
       "email.copyFailed": "复制失败",
-      "contact.title": "欢迎围绕研究问题和合作机会交流",
-      "contact.subtitle": "欢迎围绕多模态视觉感知、图像生成与检测、可信人工智能以及多媒体取证开展交流。",
-      "contact.topicsLabel": "交流方向",
-      "contact.topic2": "科研合作与联合项目",
-      "contact.topic3": "学术报告、访问与交流",
+      "contact.kicker": "联系方式",
+      "contact.title": "科研合作与交流",
+      "contact.subtitle": "欢迎就多模态视觉感知、图像生成与检测、可信人工智能等方向开展科研合作与学术交流。",
       "contact.emailTitle": "电子邮箱",
       "contact.profilesTitle": "学术主页",
       "footer.built": "本主页通过 GitHub Pages 静态部署。",
@@ -222,16 +218,14 @@ const SITE_DATA = {
     {
       title: { en: "Multimodal Visual Perception", zh: "多模态视觉感知" },
       summary: {
-        en: "I build on the team's work in image detection and intelligent recognition and my doctoral research in generative model security. I study how images and text can be used together to improve detection and recognition, and how to evaluate the reliability of those results when images are generated or manipulated.",
-        zh: "结合团队在图像检测与智能识别方面的研究，以及我在博士阶段开展的生成模型安全研究，探索如何融合图像与文本信息来提升检测与识别能力，并评估模型面对生成图像或篡改图像时的可靠性。"
+        en: "How can models combine images and text for reliable detection and recognition, even when images are generated or edited?",
+        zh: "研究如何融合图像与文本进行可靠的检测与识别，以及生成或编辑图像会怎样影响识别结果。"
       },
       keywords: [
-        { en: "Multimodal Learning", zh: "多模态学习" },
-        { en: "Image Generation and Detection", zh: "图像生成与检测" },
-        { en: "Intelligent Recognition", zh: "智能识别" },
-        { en: "AI Safety", zh: "人工智能安全" }
+        { en: "Vision–Language", zh: "视觉语言" },
+        { en: "Image Detection", zh: "图像检测" },
+        { en: "Recognition", zh: "智能识别" }
       ],
-      featured: true,
       tone: "teal"
     },
     {
@@ -240,8 +234,8 @@ const SITE_DATA = {
         en: "Concept-level detection and risk analysis for AIGC systems, especially text-to-image models.",
         zh: "面向 AIGC 系统，尤其是文生图模型，研究概念级检测与风险分析。"
       },
-      keywords: ["AIGC", "T2I", "Diffusion", "Safety"],
-      tone: "teal"
+      keywords: [{ en: "Text-to-Image", zh: "文生图" }, { en: "Diffusion", zh: "扩散模型" }, { en: "Safety", zh: "安全" }],
+      tone: "steel"
     },
     {
       title: { en: "Uncertainty and Calibration", zh: "不确定性与校准" },
@@ -249,7 +243,7 @@ const SITE_DATA = {
         en: "Uncertainty analysis for concept-driven diffusion and model decisions under safety constraints.",
         zh: "研究概念驱动扩散模型中的不确定性，以及安全约束下的模型决策校准。"
       },
-      keywords: ["Uncertainty", "Calibration", "Risk", "Reliability"],
+      keywords: [{ en: "Uncertainty", zh: "不确定性" }, { en: "Calibration", zh: "校准" }, { en: "Risk", zh: "风险" }],
       tone: "gold"
     },
     {
@@ -258,7 +252,7 @@ const SITE_DATA = {
         en: "Causal analysis of visual concepts, prompts, and generated content behavior.",
         zh: "围绕视觉概念、提示词与生成内容行为进行因果分析。"
       },
-      keywords: ["Causality", "Concepts", "Foundation Models"],
+      keywords: [{ en: "Causality", zh: "因果推断" }, { en: "Concepts", zh: "视觉概念" }],
       tone: "clay"
     },
     {
@@ -267,7 +261,7 @@ const SITE_DATA = {
         en: "Forgery detection and defense methods for manipulated faces, depth cues, and facial motion.",
         zh: "面向人脸篡改、深度线索和面部运动的伪造检测与防御方法。"
       },
-      keywords: ["Deepfake", "Forensics", "Adversarial Defense"],
+      keywords: [{ en: "Deepfake", zh: "深度伪造" }, { en: "Forensics", zh: "取证" }, { en: "Defense", zh: "防御" }],
       tone: "ink"
     }
   ],

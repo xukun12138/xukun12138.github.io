@@ -110,7 +110,7 @@
 
   function renderResearchThemes() {
     $("[data-research-themes]").innerHTML = data.researchThemes.map((theme) => `
-      <article class="theme-card ${escapeHtml(theme.tone)}${theme.featured ? " theme-card-featured" : ""}">
+      <article class="theme-card ${escapeHtml(theme.tone)}">
         <div class="theme-marker" aria-hidden="true"></div>
         <h3>${escapeHtml(textFor(theme.title))}</h3>
         <p>${escapeHtml(textFor(theme.summary))}</p>
@@ -313,11 +313,16 @@
 
   function renderContact() {
     $("[data-emails]").innerHTML = data.profile.emails.map((email) => {
-      const address = emailAddress(email);
-      return `<a href="mailto:${escapeHtml(address)}">${escapeHtml(address)}</a>`;
+      const address = escapeHtml(emailAddress(email));
+      return `
+        <li${email.primary ? ' class="contact-email-primary"' : ""}>
+          <a href="mailto:${address}">${address}</a>
+          ${email.primary ? `<span class="email-primary">${escapeHtml(translationFor("email.primary"))}</span>` : ""}
+        </li>
+      `;
     }).join("");
     $("[data-contact-links]").innerHTML = data.profile.links.map((link) => (
-      `<a href="${escapeHtml(link.url)}" target="_blank" rel="noreferrer">${escapeHtml(link.label)}</a>`
+      `<li><a href="${escapeHtml(link.url)}"${linkTargetAttributes(link.url)}>${escapeHtml(link.label)}</a></li>`
     )).join("");
   }
 

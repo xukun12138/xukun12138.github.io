@@ -7,6 +7,7 @@ const root = path.resolve(__dirname, "..");
 const data = require(path.join(root, "assets/js/data.js"));
 const html = fs.readFileSync(path.join(root, "index.html"), "utf8");
 const app = fs.readFileSync(path.join(root, "assets/js/app.js"), "utf8");
+const styles = fs.readFileSync(path.join(root, "assets/css/styles.css"), "utf8");
 
 test("the profile shows the current NCHU affiliation without removing the NUAA doctorate", () => {
   assert.equal(data.profile.role, "Ph.D. in Cyberspace Security");
@@ -36,10 +37,20 @@ test("employment, the team link, and multimodal research are reflected in both l
     assert.match(zh[key], /多模态视觉感知/);
   }
   assert.doesNotMatch(html + JSON.stringify(data), /postdoc|faculty (?:positions|opportunities)|博士后|教职|Based at NUAA|目前在中国南京|availability-banner/i);
+});
+
+test("research presents five peer themes with bilingual content and no featured panel", () => {
+  assert.equal(data.researchThemes.length, 5);
   const theme = data.researchThemes[0];
   assert.equal(theme.title.en, "Multimodal Visual Perception");
   assert.equal(theme.title.zh, "多模态视觉感知");
-  assert.ok(theme.keywords.every(({ en, zh }) => en && zh));
+  assert.doesNotMatch(theme.summary.en, /team's work|doctoral research/i);
+  assert.doesNotMatch(theme.summary.zh, /团队|博士阶段/);
+  for (const { title, summary, keywords } of data.researchThemes) {
+    assert.ok(title.en && title.zh && summary.en && summary.zh);
+    assert.ok(keywords.every(({ en, zh }) => en && zh));
+  }
+  assert.doesNotMatch(app + styles, /theme-card-featured/);
   assert.match(app, /escapeHtml\(textFor\(keyword\)\)/);
 });
 
@@ -103,10 +114,20 @@ test("the hero email picker exposes three bilingual email actions", () => {
   assert.match(app, /data-email-open/);
 });
 
-test("the Contact title has no terminal punctuation in either language", () => {
-  assert.equal(data.translations.en["contact.title"], "Open to research conversations and collaboration");
-  assert.equal(data.translations.zh["contact.title"], "欢迎围绕研究问题和合作机会交流");
-  assert.match(html, />Open to research conversations and collaboration<\/h2>/);
+test("Contact uses a compact bilingual directory with the existing email and profile links", () => {
+  for (const lang of ["en", "zh"]) {
+    assert.doesNotMatch(data.translations[lang]["contact.title"], /[.。]$/);
+    assert.ok(data.translations[lang]["contact.kicker"]);
+  }
+  assert.match(html, />Research collaboration<\/h2>/);
+  assert.match(html, /<ul class="contact-emails" data-emails><\/ul>/);
+  assert.match(html, /<ul class="contact-links" data-contact-links><\/ul>/);
+  assert.doesNotMatch(html, /contact-topics|contact-summary/);
+  assert.match(app, /contact-email-primary/);
+  assert.match(app, /linkTargetAttributes\(link.url\)/);
+});
+
+test("the static footer date matches the localized date source", () => {
   assert.match(html, new RegExp(`data-last-updated datetime="${data.site.lastUpdated}"`));
 });
 

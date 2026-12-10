@@ -28,7 +28,7 @@
         <a href="#publications">Publications</a>
         <a href="#projects">Projects</a>
         <a href="#cv">CV</a>
-        <a href="#contact">Contact</a>
+        <a href="#contact" data-i18n="contact.kicker">Contact</a>
       </nav>
       <div class="header-actions">
         <button class="segmented" type="button" data-lang-toggle aria-label="切换至中文">
@@ -199,35 +199,20 @@
 
       <section class="section contact-section" id="contact" aria-labelledby="contact-title">
         <div class="contact-header">
-          <p class="section-kicker">Contact</p>
-          <h2 id="contact-title" data-i18n="contact.title">Open to research conversations and collaboration</h2>
-          <div class="contact-summary">
-            <div class="contact-copy">
-              <p class="contact-lead" data-i18n="contact.subtitle">
-                I welcome conversations about multimodal visual perception, image generation and detection, trustworthy AI, and multimedia forensics.
-              </p>
-            </div>
-            <aside class="contact-topics" data-i18n-aria-label="contact.topicsLabel" aria-label="Current interests">
-              <p class="contact-directory-label" data-i18n="contact.topicsLabel">Current interests</p>
-              <ul>
-                <li data-i18n="contact.topic2">Research collaboration and joint projects</li>
-                <li data-i18n="contact.topic3">Talks, visits, and academic exchange</li>
-              </ul>
-            </aside>
-          </div>
+          <p class="section-kicker" data-i18n="contact.kicker">Contact</p>
+          <h2 id="contact-title" data-i18n="contact.title">Research collaboration</h2>
+          <p class="contact-lead" data-i18n="contact.subtitle">
+            I welcome research collaborations and academic exchanges on multimodal visual perception, image generation and detection, and trustworthy AI.
+          </p>
         </div>
         <div class="contact-directory">
-          <section class="contact-channel" aria-labelledby="contact-email-title">
-            <div class="contact-channel-heading">
-              <h3 id="contact-email-title" data-i18n="contact.emailTitle">Email</h3>
-            </div>
-            <div class="email-list" data-emails></div>
+          <section class="contact-row" aria-labelledby="contact-email-title">
+            <h3 id="contact-email-title" data-i18n="contact.emailTitle">Email</h3>
+            <ul class="contact-emails" data-emails></ul>
           </section>
-          <section class="contact-channel" aria-labelledby="contact-profiles-title">
-            <div class="contact-channel-heading">
-              <h3 id="contact-profiles-title" data-i18n="contact.profilesTitle">Academic profiles</h3>
-            </div>
-            <div class="contact-links" data-contact-links></div>
+          <section class="contact-row" aria-labelledby="contact-profiles-title">
+            <h3 id="contact-profiles-title" data-i18n="contact.profilesTitle">Academic profiles</h3>
+            <ul class="contact-links" data-contact-links></ul>
           </section>
         </div>
       </section>
