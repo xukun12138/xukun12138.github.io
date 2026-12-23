@@ -3,7 +3,7 @@ const SITE_DATA = {
     title: "Kun Xu | Academic Homepage",
     url: "https://xukun12138.github.io/",
     repository: "https://github.com/xukun12138/xukun12138.github.io",
-    lastUpdated: "2026-12-10"
+    lastUpdated: "2026-12-23"
   },
   analytics: {
     workerUrl: "https://xukun-homepage-analytics.xukun930.workers.dev",
@@ -61,14 +61,14 @@ const SITE_DATA = {
       "hero.fact3": "Multimodal visual perception and security",
       "hero.affiliation": "Nanchang Hangkong University",
       "about.title": "A research profile built around safer generative AI",
-      "about.p1.currentPrefix": "I work in the Department of Artificial Intelligence at Nanchang Hangkong University (NCHU), where I conduct research with the team led by ",
+      "about.p1.currentPrefix": "I work in the Department of Artificial Intelligence at Nanchang Hangkong University (NCHU), where I conduct research with the image detection and intelligent recognition team led by ",
       "about.p1.teamLead": "Prof. Congxuan Zhang",
       "about.p1.currentSuffix": ". ",
       "about.p1.prefix": "I hold a Ph.D. in Cyberspace Security from Nanjing University of Aeronautics and Astronautics (NUAA), where I was advised by ",
       "about.p1.advisor": "Prof. Yushu Zhang",
       "about.p1.suffix": ".",
       "about.p2": "From September 2025 to August 2026, I conducted visiting doctoral research in Milan, Italy, supported by the China Scholarship Council (CSC) Excellence Talent Programme and supervised by Prof. Elena Ferrari (IEEE/ACM Fellow) & Prof. Barbara Carminati. During the visit, I also engaged in academic exchange and research collaboration with Prof. Pierangela Samarati (IEEE/ACM Fellow) and Prof. Vincenzo Piuri (IEEE Fellow) at the University of Milan, further broadening my international research experience in trustworthy AI, security, and privacy.",
-      "about.p3": "My research connects multimodal visual perception with the safety, evaluation, and reliability of generative AI. I study how visual and textual cues can support image generation, detection, and intelligent recognition, drawing on my work on concept-level risk assessment, harmful content detection, uncertainty and calibration in diffusion models, privacy-aware synthesis, and deepfake forensics. My work has appeared in or been accepted by venues including IEEE TDSC and ACM Multimedia.",
+      "about.p3": "My research connects multimodal visual perception with the safety, evaluation, and reliability of generative AI. I study how visual and textual information can support generation, detection, and intelligent recognition, and continue my work on concept-level risk assessment in generative models, harmful content detection, uncertainty and calibration in diffusion models, privacy-aware generation, and deepfake forensics. My work has been published in venues including IEEE TDSC and ACM MM.",
       "about.link.team": "Research Team",
       "about.link.advisor": "Advisor",
       "about.link.visitingSupervisorElena": "Prof. Elena Ferrari",
@@ -144,12 +144,12 @@ const SITE_DATA = {
       "about.title": "围绕更安全的生成式人工智能展开研究",
       "about.p1.currentPrefix": "我目前在南昌航空大学（NCHU）人工智能系工作，加入",
       "about.p1.teamLead": "张聪炫教授",
-      "about.p1.currentSuffix": "团队开展研究。",
+      "about.p1.currentSuffix": "领导的图像检测与智能识别团队开展研究工作。",
       "about.p1.prefix": "我已获南京航空航天大学网络空间安全专业博士学位，师从",
       "about.p1.advisor": "张玉书教授",
       "about.p1.suffix": "。",
       "about.p2": "2025 年 9 月至 2026 年 8 月，我受国家留学基金委（CSC）卓越人才计划项目资助，在意大利米兰开展访问博士研究，由 Elena Ferrari 教授（IEEE/ACM Fellow）和 Barbara Carminati 教授指导。访学期间，我还与米兰大学 Pierangela Samarati 教授（IEEE/ACM Fellow）和 Vincenzo Piuri 教授（IEEE Fellow）开展学术交流与合作，进一步拓展了在可信人工智能、安全与隐私方向的国际研究经历。",
-      "about.p3": "我的研究将多模态视觉感知与生成式人工智能的安全、评估和可靠性相结合，关注如何利用图像和文本中的信息开展图像生成、检测与智能识别，并延续在概念级风险评估、有害内容检测、扩散模型的不确定性与校准、隐私感知生成和深度伪造取证方面的研究。相关成果已发表于或被 IEEE TDSC、ACM Multimedia 等期刊和会议接收。",
+      "about.p3": "我的研究将多模态视觉感知与生成式人工智能的安全、评估和可靠性相结合，关注如何利用视觉和文本中的信息开展生成、检测与智能识别，并延续在生成模型中概念级风险评估、有害内容检测、扩散模型的不确定性与校准、隐私感知生成和深度伪造取证方面的研究。相关成果已发表于 IEEE TDSC、ACM MM 等期刊和会议。",
       "about.link.team": "团队",
       "about.link.advisor": "导师",
       "about.link.visitingSupervisorElena": "Elena Ferrari 教授",
@@ -266,6 +266,19 @@ const SITE_DATA = {
     }
   ],
   news: [
+    {
+      date: { en: "Dec 12-13, 2026", zh: "2026 年 12 月 12 日至 13 日" },
+      type: { en: "Conference Talk", zh: "学术报告" },
+      title: {
+        en: "I attended the Third Meeting of the First Congress of Members and the 2026 Annual Academic Conference of the Fujian Cyberspace Security Society, and gave a talk at the Forum on Frontiers in Digital and Intelligent Security.",
+        zh: "我参加了福建省网络空间安全学会第一届第三次会员代表大会暨 2026 年学术年会，并在“数智安全前沿技术论坛”作了报告。"
+      },
+      links: [
+        { label: { en: "Conference Recap", zh: "年会推文" }, url: "https://mp.weixin.qq.com/s/2AF8dbNj_Ybn5KNXuOhafw" },
+        { label: { en: "Event Photo", zh: "现场照片" }, url: "assets/images/Xiamen.jpg" }
+      ],
+      pinned: true
+    },
     {
       date: { en: "Dec 2026", zh: "2026 年 12 月" },
       type: { en: "Appointment", zh: "入职" },

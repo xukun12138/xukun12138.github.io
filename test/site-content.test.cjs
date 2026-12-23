@@ -30,8 +30,14 @@ test("employment, the team link, and multimodal research are reflected in both l
   }
   assert.ok(html.indexOf('data-i18n="about.link.team"') < html.indexOf('data-i18n="about.link.advisor"'));
   assert.match(en["about.p1.currentPrefix"], /Department of Artificial Intelligence at Nanchang Hangkong University/);
+  assert.match(en["about.p1.currentPrefix"], /image detection and intelligent recognition team led by/);
   assert.match(zh["about.p1.currentPrefix"], /南昌航空大学.*人工智能系/);
   assert.equal(zh["about.p1.teamLead"], "张聪炫教授");
+  assert.equal(zh["about.p1.currentSuffix"], "领导的图像检测与智能识别团队开展研究工作。");
+  assert.match(en["about.p3"], /has been published in venues including IEEE TDSC and ACM MM/);
+  assert.match(zh["about.p3"], /相关成果已发表于 IEEE TDSC、ACM MM 等期刊和会议。$/);
+  assert.match(html, /data-i18n="about\.p3">\s*([^<]+)<\/p>/);
+  assert.equal(html.match(/data-i18n="about\.p3">\s*([^<]+)<\/p>/)[1].trim(), en["about.p3"]);
   for (const key of ["hero.subtitle", "about.p3", "contact.subtitle"]) {
     assert.match(en[key], /multimodal visual perception/i);
     assert.match(zh[key], /多模态视觉感知/);
@@ -77,15 +83,29 @@ test("news defaults to five items and exposes a bilingual folding control", () =
   assert.match(app, /data-news-toggle/);
   assert.equal(data.translations.en["news.showMore"], "Show all updates");
   assert.equal(data.translations.zh["news.showMore"], "展开全部消息");
-  assert.equal(data.news[0].pinned, true);
-  assert.match(data.news[0].title.en, /joined the Department of Artificial Intelligence at Nanchang Hangkong University/);
-  assert.match(data.news[0].title.zh, /入职南昌航空大学.*人工智能系/);
+  const appointment = data.news.find(({ type }) => type.en === "Appointment");
+  assert.equal(appointment.pinned, true);
+  assert.match(appointment.title.en, /joined the Department of Artificial Intelligence at Nanchang Hangkong University/);
+  assert.match(appointment.title.zh, /入职南昌航空大学.*人工智能系/);
   const survey = data.news.find(({ title }) => title.en.includes("survey manuscript on toxic generated content detection"));
   assert.match(survey.title.zh, /毒性生成内容检测的综述论文/);
   assert.deepEqual(survey.links[0], {
     label: { en: "Website", zh: "项目网站" },
     url: "https://xukun12138.github.io/toxicity-evidence/"
   });
+});
+
+test("the latest Fujian conference entry includes the bilingual talk, recap, and photo", () => {
+  const event = data.news[0];
+  assert.equal(event.pinned, true);
+  assert.deepEqual(event.date, { en: "Dec 12-13, 2026", zh: "2026 年 12 月 12 日至 13 日" });
+  assert.match(event.title.en, /Fujian Cyberspace Security Society.*gave a talk.*Digital and Intelligent Security/);
+  assert.match(event.title.zh, /福建省网络空间安全学会第一届第三次会员代表大会.*数智安全前沿技术论坛.*作了报告/);
+  assert.deepEqual(event.links, [
+    { label: { en: "Conference Recap", zh: "年会推文" }, url: "https://mp.weixin.qq.com/s/2AF8dbNj_Ybn5KNXuOhafw" },
+    { label: { en: "Event Photo", zh: "现场照片" }, url: "assets/images/Xiamen.jpg" }
+  ]);
+  assert.ok(fs.statSync(path.join(root, event.links[1].url)).isFile());
 });
 
 test("the bilingual identity and About mentor links are current", () => {
