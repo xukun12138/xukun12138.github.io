@@ -1008,6 +1008,10 @@ button {
   box-shadow: none;
 }
 
+.cv-talks {
+  grid-column: 1 / -1;
+}
+
 .cv-column h3 {
   margin-bottom: 1rem;
   color: var(--teal);
@@ -1040,7 +1044,7 @@ button {
 }
 
 .cv-item span,
-.cv-item a {
+.cv-item > a {
   display: inline-block;
   margin-top: 0.35rem;
   color: var(--muted);

@@ -1,3 +1,19 @@
+const fujian2026Talk = {
+  date: { en: "Dec 12-13, 2026", zh: "2026 年 12 月 12 日至 13 日" },
+  title: {
+    en: "Forum on Frontiers in Digital and Intelligent Security",
+    zh: "数智安全前沿技术论坛"
+  },
+  organization: {
+    en: "Third Meeting of the First Congress of Members and the 2026 Annual Academic Conference of the Fujian Cyberspace Security Society",
+    zh: "福建省网络空间安全学会第一届第三次会员代表大会暨2026年学术年会"
+  },
+  links: [
+    { label: { en: "Conference Recap", zh: "年会推文" }, url: "https://mp.weixin.qq.com/s/2AF8dbNj_Ybn5KNXuOhafw" },
+    { label: { en: "Event Photo", zh: "现场照片" }, url: "assets/images/Xiamen.jpg" }
+  ]
+};
+
 const SITE_DATA = {
   site: {
     title: "Kun Xu | Academic Homepage",
@@ -92,6 +108,7 @@ const SITE_DATA = {
       "cv.print": "Print / Save as PDF",
       "cv.viewPdf": "View Full CV",
       "cv.education": "Education",
+      "cv.talks": "Academic Talks",
       "email.trigger": "Email Me",
       "email.menuTitle": "Choose an email address",
       "email.primary": "Primary email",
@@ -173,6 +190,7 @@ const SITE_DATA = {
       "cv.print": "打印 / 另存为 PDF",
       "cv.viewPdf": "查看完整简历",
       "cv.education": "教育经历",
+      "cv.talks": "学术报告",
       "email.trigger": "邮件联系",
       "email.menuTitle": "选择邮箱",
       "email.primary": "主要邮箱",
@@ -267,16 +285,13 @@ const SITE_DATA = {
   ],
   news: [
     {
-      date: { en: "Dec 12-13, 2026", zh: "2026 年 12 月 12 日至 13 日" },
+      date: fujian2026Talk.date,
       type: { en: "Conference Talk", zh: "学术报告" },
       title: {
         en: "I attended the Third Meeting of the First Congress of Members and the 2026 Annual Academic Conference of the Fujian Cyberspace Security Society, and gave a talk at the Forum on Frontiers in Digital and Intelligent Security.",
         zh: "我参加了福建省网络空间安全学会第一届第三次会员代表大会暨 2026 年学术年会，并在“数智安全前沿技术论坛”作了报告。"
       },
-      links: [
-        { label: { en: "Conference Recap", zh: "年会推文" }, url: "https://mp.weixin.qq.com/s/2AF8dbNj_Ybn5KNXuOhafw" },
-        { label: { en: "Event Photo", zh: "现场照片" }, url: "assets/images/Xiamen.jpg" }
-      ],
+      links: fujian2026Talk.links,
       pinned: true
     },
     {
@@ -646,6 +661,7 @@ const SITE_DATA = {
       location: { en: "Anhui, China", zh: "中国安徽" }
     }
   ],
+  academicTalks: [fujian2026Talk],
   honors: [
     {
       date: "Jul. 2025",

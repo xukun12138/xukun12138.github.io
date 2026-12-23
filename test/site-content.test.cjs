@@ -108,6 +108,23 @@ test("the latest Fujian conference entry includes the bilingual talk, recap, and
   assert.ok(fs.statSync(path.join(root, event.links[1].url)).isFile());
 });
 
+test("the academic timeline lists the Fujian talk with the same date and links as News", () => {
+  const [talk] = data.academicTalks;
+  const news = data.news.find((item) => item.title.zh.includes(talk.title.zh));
+  assert.ok(news);
+  assert.deepEqual(talk.date, news.date);
+  assert.deepEqual(talk.links, news.links);
+  assert.equal(talk.title.en, "Forum on Frontiers in Digital and Intelligent Security");
+  assert.match(talk.organization.en, /Annual Academic Conference of the Fujian Cyberspace Security Society/);
+  assert.match(talk.organization.zh, /福建省网络空间安全学会.*2026年学术年会/);
+  assert.equal(data.translations.en["cv.talks"], "Academic Talks");
+  assert.equal(data.translations.zh["cv.talks"], "学术报告");
+  assert.match(html, /id="cv-talks-title" data-i18n="cv\.talks">Academic Talks<\/h3>/);
+  assert.match(html, /<div data-academic-talks><\/div>/);
+  assert.match(app, /renderTimelineBlock\(data\.academicTalks\)/);
+  assert.match(app, /item\.links\?\.length \? linkList\(item\.links, "mini-links"\)/);
+});
+
 test("the bilingual identity and About mentor links are current", () => {
   assert.match(html, /class="brand-text">Kun Xu <span class="brand-name-chinese">\(许锟\)<\/span>/);
   assert.match(html, /class="hero-name-chinese">\(许锟\)<\/span>/);

@@ -249,6 +249,7 @@
         <p>${escapeHtml(textFor(item.institution || item.organization || ""))}</p>
         ${item.location ? `<span>${escapeHtml(textFor(item.location))}</span>` : ""}
         ${item.link ? `<a href="${escapeHtml(item.link)}"${linkTargetAttributes(item.link)}>View document</a>` : ""}
+        ${item.links?.length ? linkList(item.links, "mini-links") : ""}
       </article>
     `).join("");
   }
@@ -256,6 +257,7 @@
   function renderCv() {
     $("[data-education]").innerHTML = renderTimelineBlock(data.education);
     $("[data-honors]").innerHTML = renderTimelineBlock(data.honors);
+    $("[data-academic-talks]").innerHTML = renderTimelineBlock(data.academicTalks);
     $("[data-services]").innerHTML = data.services.map((group) => `
       <article class="service-group">
         <h4>${escapeHtml(group.category)}</h4>

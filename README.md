@@ -151,6 +151,7 @@ assets/js/data.js
 - `projects`：项目展示。
 - `education`：教育经历。
 - `honors`：荣誉。
+- `academicTalks`：学术报告。已在 News 发布的报告可共用日期和链接数据。
 - `services`：学术服务。
 
 如果添加图片，放到：
